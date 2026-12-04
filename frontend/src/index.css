@@ -180,6 +180,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 
 .modal-backdrop { position: fixed; inset: 0; z-index: 40; display: grid; overflow-y: auto; place-items: center; padding: 24px; background: var(--overlay); }
 .snippet-modal { width: min(600px, 100%); padding: 23px; background: var(--panel); border: 1px solid var(--accent); }
+.logout-confirm-modal { width: min(400px, 100%); padding: 24px; background: var(--panel); border: 1px solid var(--line); }
+.logout-confirm-modal h2 { margin: 0; color: var(--white); font-size: calc(20px * var(--font-scale)); font-weight: 600; }
+.logout-confirm-modal p { margin: 12px 0 0; color: var(--muted); font-size: calc(13px * var(--font-scale)); line-height: 1.6; }
+.logout-confirm-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 23px; }
 .modal-head { display: flex; align-items: flex-start; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .modal-eyebrow { color: var(--muted); font: calc(8px * var(--font-scale)) var(--mono); letter-spacing: 1px; }
 .modal-head h2 { margin: 6px 0 0; font-size: calc(21px * var(--font-scale)); letter-spacing: -.8px; }
