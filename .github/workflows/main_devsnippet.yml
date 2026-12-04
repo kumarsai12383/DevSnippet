@@ -49,6 +49,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: devsnippet-backend
+          path: ./backend
 
       - name: Check Azure deployment secrets
         id: azure-secrets
