@@ -11,6 +11,7 @@ app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
 app.use(express.json({ limit: "1mb" }));
 
 app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
+app.get("/", (_req, res) => res.send("DevSnippet API is running. Visit /api/health for a health check."));
 app.use("/api/auth", authRoutes);
 app.use("/api/snippets", snippetRoutes);
 app.use((req, res) => res.status(404).json({ message: "Route not found." }));
