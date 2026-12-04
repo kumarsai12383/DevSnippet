@@ -1,43 +1,4 @@
-name: Build and deploy DevSnippet backend
-
-on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "24.x"
-
-      - name: Install, build, and test backend
-        working-directory: backend
-        run: |
-          npm ci
-          npm run build --if-present
-          npm test --if-present
-          npm prune --omit=dev
-
-      - name: Upload backend artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: devsnippet-backend
-          path: |
-            backend
-            !backend/.env
-            !backend/.env.example
-
-  deploy:
+deploy:
     runs-on: ubuntu-latest
     needs: build
     permissions:
@@ -78,4 +39,4 @@ jobs:
         with:
           app-name: devsnippet
           slot-name: Production
-          package: .
+          package: ./backend
