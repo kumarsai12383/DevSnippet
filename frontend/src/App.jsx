@@ -1,0 +1,31 @@
+import { useEffect, useState } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
+import { useAuth } from "./context/AuthContext";
+import Dashboard from "./pages/Dashboard";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+
+function LoadingScreen() {
+  return <main className="loading-screen"><span className="logo-mark">{"</>"}</span><p>Opening your vault…</p></main>;
+}
+
+export default function App() {
+  const { user, loading } = useAuth();
+  const [theme, setTheme] = useState(() => localStorage.getItem("devsnippet_theme") === "light" ? "light" : "dark");
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("devsnippet_theme", theme);
+  }, [theme]);
+
+  if (loading) return <LoadingScreen />;
+
+  return (
+    <Routes>
+      <Route path="/login" element={user ? <Navigate to="/" replace /> : <Login />} />
+      <Route path="/register" element={user ? <Navigate to="/" replace /> : <Register />} />
+      <Route path="/" element={user ? <Dashboard theme={theme} onToggleTheme={() => setTheme((current) => current === "dark" ? "light" : "dark")} /> : <Navigate to="/login" replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}

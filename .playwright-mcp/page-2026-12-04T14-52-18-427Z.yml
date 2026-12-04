@@ -1,0 +1,192 @@
+- generic [ref=f2e3]:
+  - banner [ref=f2e4]:
+    - link "DevSnippet home" [ref=f2e5] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f2e6]: </>
+      - generic [ref=f2e7]: DevSnippet
+      - generic [ref=f2e8]: v1.0
+    - generic [ref=f2e9]:
+      - textbox "Search snippets" [ref=f2e13]:
+        - /placeholder: "Search fixes, snippets, #tags..."
+      - generic [ref=f2e14]: ⌘ K
+    - generic [ref=f2e15]:
+      - button "New snippet" [ref=f2e16] [cursor=pointer]
+      - generic [ref=f2e19]:
+        - generic [ref=f2e20]: A
+        - generic [ref=f2e21]: Ada Developer
+        - generic [ref=f2e22]: DEV
+      - button "Switch to dark mode" [ref=f2e23] [cursor=pointer]
+      - button "Log out" [ref=f2e26] [cursor=pointer]
+  - generic [ref=f2e30]:
+    - complementary [ref=f2e31]:
+      - generic [ref=f2e32]:
+        - generic [ref=f2e33]: VIEWS
+        - button "All snippets 6" [ref=f2e35] [cursor=pointer]:
+          - generic [ref=f2e39]: All snippets
+          - generic [ref=f2e40]: "6"
+        - button "Favorites 1" [ref=f2e41] [cursor=pointer]:
+          - generic [ref=f2e44]: Favorites
+          - generic [ref=f2e45]: "1"
+      - generic [ref=f2e46]:
+        - generic [ref=f2e47]: LANGUAGES
+        - button "JavaScript 6" [ref=f2e49] [cursor=pointer]:
+          - generic [ref=f2e51]: JavaScript
+          - generic [ref=f2e52]: "6"
+      - generic [ref=f2e53]:
+        - generic [ref=f2e54]: TAGS
+        - button "demo" [ref=f2e57] [cursor=pointer]
+      - generic [ref=f2e61]:
+        - generic [ref=f2e67]: Made for the fixesyou had to learn twice.
+        - generic [ref=f2e68]: DS / 01
+    - main [ref=f2e69]:
+      - generic [ref=f2e70]:
+        - generic [ref=f2e71]:
+          - generic [ref=f2e72]:
+            - generic [ref=f2e73]: YOUR PERSONAL KNOWLEDGE BASE
+            - paragraph [ref=f2e75]: Good work deserves a place to live.
+          - generic [ref=f2e76]:
+            - generic [ref=f2e77]: "06"
+            - generic [ref=f2e78]: SNIPPETSSAVED
+        - generic [ref=f2e84]: THE COLLECTION
+        - generic [ref=f2e87]:
+          - generic [ref=f2e88]:
+            - generic [ref=f2e89]: YOUR LIBRARY / SNIPPETS
+            - heading "All snippets[6]" [level=1] [ref=f2e90]:
+              - text: All snippets
+              - generic [ref=f2e91]: "[6]"
+          - generic [ref=f2e92]:
+            - generic [ref=f2e95]: SORT
+            - combobox "Sort snippets" [ref=f2e96] [cursor=pointer]:
+              - option "Newest first" [selected]
+              - option "Favorites first"
+        - generic [ref=f2e97]:
+          - article [ref=f2e98]:
+            - generic [ref=f2e99]:
+              - generic [ref=f2e100]:
+                - generic [ref=f2e101]: SNIP / MO-2
+                - heading "Sample snippet 2" [level=2] [ref=f2e102]
+              - generic [ref=f2e103]:
+                - generic [ref=f2e104]: JavaScript
+                - button "Add to favorites" [ref=f2e105] [cursor=pointer]
+                - button "Edit Sample snippet 2" [ref=f2e108] [cursor=pointer]
+                - button "Delete Sample snippet 2" [ref=f2e112] [cursor=pointer]
+            - paragraph [ref=f2e116]:
+              - generic [ref=f2e117]: FIX
+              - text: Example starter snippet for the UI check.
+            - generic [ref=f2e118]:
+              - generic [ref=f2e119]:
+                - generic [ref=f2e120]: JAVASCRIPT
+                - button "Copy" [ref=f2e122] [cursor=pointer]
+              - code [ref=f2e127]: const ready = true;
+            - generic [ref=f2e128]:
+              - button "#demo" [ref=f2e130] [cursor=pointer]
+              - time [ref=f2e131]: 12m ago
+          - article [ref=f2e132]:
+            - generic [ref=f2e133]:
+              - generic [ref=f2e134]:
+                - generic [ref=f2e135]: SNIP / MO-3
+                - heading "Sample snippet 3" [level=2] [ref=f2e136]
+              - generic [ref=f2e137]:
+                - generic [ref=f2e138]: JavaScript
+                - button "Add to favorites" [ref=f2e139] [cursor=pointer]
+                - button "Edit Sample snippet 3" [ref=f2e142] [cursor=pointer]
+                - button "Delete Sample snippet 3" [ref=f2e146] [cursor=pointer]
+            - paragraph [ref=f2e150]:
+              - generic [ref=f2e151]: FIX
+              - text: Example starter snippet for the UI check.
+            - generic [ref=f2e152]:
+              - generic [ref=f2e153]:
+                - generic [ref=f2e154]: JAVASCRIPT
+                - button "Copy" [ref=f2e156] [cursor=pointer]
+              - code [ref=f2e161]: const ready = true;
+            - generic [ref=f2e162]:
+              - button "#demo" [ref=f2e164] [cursor=pointer]
+              - time [ref=f2e165]: 12m ago
+          - article [ref=f2e166]:
+            - generic [ref=f2e167]:
+              - generic [ref=f2e168]:
+                - generic [ref=f2e169]: SNIP / MO-4
+                - heading "Sample snippet 4" [level=2] [ref=f2e170]
+              - generic [ref=f2e171]:
+                - generic [ref=f2e172]: JavaScript
+                - button "Add to favorites" [ref=f2e173] [cursor=pointer]
+                - button "Edit Sample snippet 4" [ref=f2e176] [cursor=pointer]
+                - button "Delete Sample snippet 4" [ref=f2e180] [cursor=pointer]
+            - paragraph [ref=f2e184]:
+              - generic [ref=f2e185]: FIX
+              - text: Example starter snippet for the UI check.
+            - generic [ref=f2e186]:
+              - generic [ref=f2e187]:
+                - generic [ref=f2e188]: JAVASCRIPT
+                - button "Copy" [ref=f2e190] [cursor=pointer]
+              - code [ref=f2e195]: const ready = true;
+            - generic [ref=f2e196]:
+              - button "#demo" [ref=f2e198] [cursor=pointer]
+              - time [ref=f2e199]: 12m ago
+          - article [ref=f2e200]:
+            - generic [ref=f2e201]:
+              - generic [ref=f2e202]:
+                - generic [ref=f2e203]: SNIP / MO-5
+                - heading "Sample snippet 5" [level=2] [ref=f2e204]
+              - generic [ref=f2e205]:
+                - generic [ref=f2e206]: JavaScript
+                - button "Add to favorites" [ref=f2e207] [cursor=pointer]
+                - button "Edit Sample snippet 5" [ref=f2e210] [cursor=pointer]
+                - button "Delete Sample snippet 5" [ref=f2e214] [cursor=pointer]
+            - paragraph [ref=f2e218]:
+              - generic [ref=f2e219]: FIX
+              - text: Example starter snippet for the UI check.
+            - generic [ref=f2e220]:
+              - generic [ref=f2e221]:
+                - generic [ref=f2e222]: JAVASCRIPT
+                - button "Copy" [ref=f2e224] [cursor=pointer]
+              - code [ref=f2e229]: const ready = true;
+            - generic [ref=f2e230]:
+              - button "#demo" [ref=f2e232] [cursor=pointer]
+              - time [ref=f2e233]: 12m ago
+          - article [ref=f2e234]:
+            - generic [ref=f2e235]:
+              - generic [ref=f2e236]:
+                - generic [ref=f2e237]: SNIP / MO-6
+                - heading "Sample snippet 6" [level=2] [ref=f2e238]
+              - generic [ref=f2e239]:
+                - generic [ref=f2e240]: JavaScript
+                - button "Add to favorites" [ref=f2e241] [cursor=pointer]
+                - button "Edit Sample snippet 6" [ref=f2e244] [cursor=pointer]
+                - button "Delete Sample snippet 6" [ref=f2e248] [cursor=pointer]
+            - paragraph [ref=f2e252]:
+              - generic [ref=f2e253]: FIX
+              - text: Example starter snippet for the UI check.
+            - generic [ref=f2e254]:
+              - generic [ref=f2e255]:
+                - generic [ref=f2e256]: JAVASCRIPT
+                - button "Copy" [ref=f2e258] [cursor=pointer]
+              - code [ref=f2e263]: const ready = true;
+            - generic [ref=f2e264]:
+              - button "#demo" [ref=f2e266] [cursor=pointer]
+              - time [ref=f2e267]: 12m ago
+          - article [ref=f2e268]:
+            - generic [ref=f2e269]:
+              - generic [ref=f2e270]:
+                - generic [ref=f2e271]: SNIP / MO-1
+                - heading "Sample snippet 1" [level=2] [ref=f2e272]
+              - generic [ref=f2e273]:
+                - generic [ref=f2e274]: JavaScript
+                - button "Remove from favorites" [ref=f2e275] [cursor=pointer]
+                - button "Edit Sample snippet 1" [ref=f2e278] [cursor=pointer]
+                - button "Delete Sample snippet 1" [ref=f2e282] [cursor=pointer]
+            - paragraph [ref=f2e286]:
+              - generic [ref=f2e287]: FIX
+              - text: Example starter snippet for the UI check.
+            - generic [ref=f2e288]:
+              - generic [ref=f2e289]:
+                - generic [ref=f2e290]: JAVASCRIPT
+                - button "Copy" [ref=f2e292] [cursor=pointer]
+              - code [ref=f2e297]: const ready = true;
+            - generic [ref=f2e298]:
+              - button "#demo" [ref=f2e300] [cursor=pointer]
+              - time [ref=f2e301]: 12m ago
+        - generic [ref=f2e302]:
+          - generic [ref=f2e303]: DEV SNIPPET / PERSONAL VAULT
+          - generic [ref=f2e304]: KEEP THE GOOD FIXES CLOSE.
+          - generic [ref=f2e305]: 01 — 26
