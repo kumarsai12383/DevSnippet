@@ -1,16 +1,72 @@
 # DevSnippet
 
-DevSnippet is a private code-snippet and bug-fix vault. It includes a React/Vite workspace and an Express API backed by MongoDB. New accounts start with six practical snippets.
+DevSnippet is a full-stack personal vault for reusable code snippets and bug fixes. Developers can save, search, organize, favorite, edit, and copy snippets from a responsive workspace. Each new account is seeded with six practical examples.
+
+## Features
+
+- Register and sign in with JWT-based authentication.
+- Store snippets with a title, programming language, code, bug-fix note, tags, and favorite status.
+- Search snippets and filter by favorite, language, or tag; sort by newest or favorites.
+- View syntax-highlighted code with line numbers, and copy code from a snippet card.
+- Create, edit, favorite, and delete snippets.
+- Browse a responsive dashboard with a mobile navigation drawer and keyboard shortcuts (`Ctrl/⌘ K` for search, `N` for a new snippet).
+- Switch between dark and light themes; theme choice is saved in the browser.
+- See a welcome dialog on first use and start with six predefined snippets.
+
+## Technology
+
+- **Frontend:** React 18, Vite, Tailwind CSS, Lucide React, Prism.js, Axios
+- **Backend:** Node.js, Express
+- **Database:** MongoDB with Mongoose
+- **Authentication:** JSON Web Tokens and bcryptjs
+- **Deployment:** GitHub Actions workflow for the backend on Azure App Service
+
+## Project layout
+
+```text
+devsnippet/
+├── .github/
+│   └── workflows/
+│       └── main_devsnippet.yml  # Build and deploy backend to Azure
+├── backend/
+│   ├── config/                  # MongoDB connection
+│   ├── middleware/              # JWT authentication
+│   ├── models/                  # User and Snippet schemas
+│   ├── routes/                  # Authentication and snippet APIs
+│   ├── utils/                   # Starter snippet seeding
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js
+├── frontend/
+│   ├── src/
+│   │   ├── api/                 # Axios client
+│   │   ├── assests/             # Brand logo and favicon
+│   │   ├── components/          # Navbar, sidebar, cards, and modals
+│   │   ├── context/             # Authentication state
+│   │   └── pages/               # Dashboard, login, and registration
+│   ├── .env.example
+│   ├── index.html
+│   └── package.json
+└── README.md
+```
 
 ## Requirements
 
-- Node.js 18 or newer
-- npm
-- A MongoDB connection string (local MongoDB or MongoDB Atlas)
+- Node.js 18 or later and npm
+- A MongoDB connection string, such as a MongoDB Atlas URI or a local MongoDB instance
 
-## Configure the backend
+The Azure workflow currently uses Node.js 24.
 
-Open `backend/.env` and replace the placeholder values:
+## Configuration
+
+Create local environment files from the examples if they do not already exist. Run these commands from the project root in PowerShell:
+
+```powershell
+Copy-Item backend\.env.example backend\.env
+Copy-Item frontend\.env.example frontend\.env
+```
+
+### Backend: `backend/.env`
 
 ```env
 PORT=5000
@@ -19,44 +75,112 @@ JWT_SECRET=your_jwt_secret_key_here
 CLIENT_URL=http://localhost:5173
 ```
 
-Paste your MongoDB connection string after `MONGO_URI=`. Set `JWT_SECRET` to a long, unique random value. Keep `.env` files private; `.env.example` contains safe placeholders for setup reference.
+Replace `MONGO_URI` with your MongoDB connection string. Replace `JWT_SECRET` with a long, unique random value. `CLIENT_URL` is the frontend's origin used by the API's CORS configuration; use the deployed frontend origin in production.
 
-## Configure the frontend
-
-The default `frontend/.env` points to the local API:
+### Frontend: `frontend/.env`
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-Change it if your backend API runs at a different URL.
+Set `VITE_API_URL` to the API base URL, including `/api`. This variable is embedded into the frontend at build time and is not a secret.
+
+**Keep `.env` files private.** They are for local development; use your hosting provider's environment/app settings for production values. Do not commit credentials.
 
 ## Run locally
 
-In the first terminal:
+Install dependencies and start the backend in one terminal:
 
 ```powershell
 cd backend
-npm install
+npm ci
 npm run dev
 ```
 
-In a second terminal:
+Start the frontend in a second terminal:
 
 ```powershell
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Open the Vite URL printed in the frontend terminal (normally `http://localhost:5173`). Create an account to receive six starter snippets. The API health check is available at `http://localhost:5000/api/health`.
+Open the Vite URL printed in the frontend terminal (normally `http://localhost:5173`). The backend listens on port `5000` by default. It requires a working MongoDB connection before it starts accepting requests.
 
-For production, build the frontend with `npm run build` in `frontend/`, run the backend with `npm start` in `backend/`, and use a strong private JWT secret and an appropriately secured MongoDB deployment.
+Create an account to receive the starter snippets. The API health check is available at `http://localhost:5000/api/health`.
 
-## Features
+## Starter snippets
 
-- JWT-backed registration, login, and session restoration
-- User-owned snippet create, edit, favorite, and delete operations
-- Search, language/tag filters, and newest/favorites sorting
-- Copyable syntax-highlighted code, responsive navigation, and a mobile drawer
-- API filtering by `search`, `language`, `tag`, `favorite=true`, and `sort=newest|favorites`
+New accounts receive these six examples:
+
+1. Express CORS with credentials
+2. MongoDB case-insensitive regex search
+3. A reusable React debounce hook
+4. SQL duplicate email finder
+5. Python dictionary cleanup
+6. CSS Grid centering
+
+## API overview
+
+The API base path is `/api`. Registration and login return a JWT and public user profile. Include the token on protected routes as:
+
+```http
+Authorization: Bearer <token>
+```
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Check API availability; no authentication required |
+| `POST` | `/api/auth/register` | Register a user and seed starter snippets |
+| `POST` | `/api/auth/login` | Authenticate and receive a JWT |
+| `GET` | `/api/auth/me` | Get the authenticated user's profile |
+| `GET` | `/api/snippets` | List the authenticated user's snippets |
+| `POST` | `/api/snippets` | Create a snippet |
+| `PUT` | `/api/snippets/:id` | Update a snippet |
+| `PATCH` | `/api/snippets/:id/favorite` | Toggle a snippet's favorite status |
+| `DELETE` | `/api/snippets/:id` | Delete a snippet |
+
+Snippet listing accepts optional query parameters:
+
+- `search`: match a title, bug-fix note, or tag
+- `language`: match a programming language
+- `tag`: match a tag
+- `favorite=true`: return favorites only
+- `sort=newest|favorites`: order newest first or favorites first
+
+For example: `/api/snippets?language=JavaScript&sort=favorites`.
+
+Snippet routes are authenticated and scoped to the signed-in user. The API validates snippet input and returns JSON error messages for invalid requests.
+
+## Build
+
+Create a production frontend bundle:
+
+```powershell
+cd frontend
+npm ci
+npm run build
+```
+
+The generated site is in `frontend/dist`. Set `VITE_API_URL` to the production API URL before building. To start the API in production, run `npm start` from `backend/` with the required environment variables configured.
+
+## Azure backend deployment
+
+The GitHub Actions workflow at `.github/workflows/main_devsnippet.yml` runs on pushes to `main` and can also be started manually. It installs backend dependencies, runs build and test scripts when present, removes development dependencies, packages the backend, then deploys it to the `devsnippet` Azure Web App.
+
+Configure these GitHub Actions repository secrets with the corresponding Azure IDs:
+
+- `AZUREAPPSERVICE_CLIENTID_52A87F81B71A4926AB3F25625A21782B`
+- `AZUREAPPSERVICE_TENANTID_45F530163AC74ECA8EE63707C5ABA67C`
+- `AZUREAPPSERVICE_SUBSCRIPTIONID_549A28DBD4344450BB502BA2BF8574F2`
+
+The Azure identity also needs a federated credential for this GitHub repository and the `main` branch.
+
+Add these application settings in the Azure Web App configuration:
+
+- `MONGO_URI`: production MongoDB connection string
+- `JWT_SECRET`: long, unique production signing secret
+- `CLIENT_URL`: exact deployed frontend origin, such as `https://your-frontend.example`
+- `PORT`: use the port setting required by the hosting platform, if it does not provide one automatically
+
+The frontend is not deployed by this workflow. Deploy `frontend/dist` to your chosen static hosting provider and configure `VITE_API_URL` to point to the deployed API.
