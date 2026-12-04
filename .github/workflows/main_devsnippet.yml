@@ -49,32 +49,15 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: devsnippet-backend
-          path: ./backend
-
-      - name: Check Azure deployment secrets
-        id: azure-secrets
-        env:
-          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
-          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-          AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-        run: |
-          if [ -z "$AZURE_CLIENT_ID" ] || [ -z "$AZURE_TENANT_ID" ] || [ -z "$AZURE_SUBSCRIPTION_ID" ]; then
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Azure deployment skipped. Configure AZURE_CLIENT_ID, AZURE_TENANT_ID, and AZURE_SUBSCRIPTION_ID in GitHub Actions secrets to enable it."
-          else
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          fi
 
       - name: Login to Azure
-        if: steps.azure-secrets.outputs.enabled == 'true'
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_52A87F81B71A4926AB3F25625A21782B }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_45F530163AC74ECA8EE63707C5ABA67C }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_549A28DBD4344450BB502BA2BF8574F2 }}
 
       - name: Deploy backend to Azure Web App
-        if: steps.azure-secrets.outputs.enabled == 'true'
         uses: azure/webapps-deploy@v3
         with:
           app-name: devsnippet
