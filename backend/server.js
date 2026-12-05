@@ -4,14 +4,10 @@ const cors = require("cors");
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/auth");
 const snippetRoutes = require("./routes/snippets");
+const aiRoutes = require("./routes/ai");
 
 const app = express();
 app.disable("x-powered-by");
-
-
-
-
-
 const allowedOrigins = [
   process.env.CLIENT_URL,
   "http://localhost:5173",
@@ -48,6 +44,7 @@ app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
 app.get("/", (_req, res) => res.send("DevSnippet API is running. Visit /api/health for a health check."));
 app.use("/api/auth", authRoutes);
 app.use("/api/snippets", snippetRoutes);
+app.use("/api/ai", aiRoutes);
 app.use((req, res) => res.status(404).json({ message: "Route not found." }));
 app.use((error, _req, res, _next) => {
   console.error("API error:", error);

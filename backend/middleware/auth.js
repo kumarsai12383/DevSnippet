@@ -16,7 +16,7 @@ async function requireAuth(req, res, next) {
     }
 
     const payload = jwt.verify(token, secret);
-    const user = await User.findById(payload.sub).select("_id name email");
+    const user = await User.findById(payload.sub).select("_id name email aiCredits");
     if (!user) return res.status(401).json({ message: "Session is no longer valid." });
     req.user = user;
     return next();

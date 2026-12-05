@@ -3,6 +3,10 @@ import api, { authExpiredEvent, TOKEN_KEY } from "../api/axios";
 
 const AuthContext = createContext(null);
 
+function withDefaultCredits(user) {
+  return { ...user, aiCredits: user.aiCredits ?? 5 };
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -20,7 +24,7 @@ export function AuthProvider({ children }) {
       setLoading(false);
     } else {
       api.get("/auth/me")
-        .then(({ data }) => setUser(data.user))
+        .then(({ data }) => setUser(withDefaultCredits(data.user)))
         .catch(() => {
           localStorage.removeItem(TOKEN_KEY);
           setUser(null);
@@ -33,8 +37,13 @@ export function AuthProvider({ children }) {
   const authenticate = useCallback(async (endpoint, credentials) => {
     const { data } = await api.post(`/auth/${endpoint}`, credentials);
     localStorage.setItem(TOKEN_KEY, data.token);
-    setUser(data.user);
-    return data.user;
+    const authenticatedUser = withDefaultCredits(data.user);
+    setUser(authenticatedUser);
+    return authenticatedUser;
+  }, []);
+
+  const updateAiCredits = useCallback((newCount) => {
+    setUser((currentUser) => currentUser ? { ...currentUser, aiCredits: newCount } : currentUser);
   }, []);
 
   const value = useMemo(() => ({
@@ -42,8 +51,9 @@ export function AuthProvider({ children }) {
     loading,
     login: (credentials) => authenticate("login", credentials),
     register: (credentials) => authenticate("register", credentials),
+    updateAiCredits,
     logout
-  }), [user, loading, authenticate, logout]);
+  }), [user, loading, authenticate, updateAiCredits, logout]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

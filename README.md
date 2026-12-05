@@ -9,6 +9,7 @@ DevSnippet is a full-stack personal vault for reusable code snippets and bug fix
 - Search snippets and filter by favorite, language, or tag; sort by newest or favorites.
 - View syntax-highlighted code with line numbers, and copy code from a snippet card.
 - Create, edit, favorite, and delete snippets.
+- Generate snippet titles, language, bug-fix notes, and searchable tags from pasted code with Microsoft Foundry; each user gets five successful generations.
 - Browse a responsive dashboard with a mobile navigation drawer and keyboard shortcuts (`Ctrl/⌘ K` for search, `N` for a new snippet).
 - Switch between dark and light themes; theme choice is saved in the browser.
 - See a welcome dialog on first use and start with six predefined snippets.
@@ -16,7 +17,7 @@ DevSnippet is a full-stack personal vault for reusable code snippets and bug fix
 ## Technology
 
 - **Frontend:** React 18, Vite, Tailwind CSS, Lucide React, Prism.js, Axios
-- **Backend:** Node.js, Express
+- **Backend:** Node.js, Express, Microsoft Foundry chat completions
 - **Database:** MongoDB with Mongoose
 - **Authentication:** JSON Web Tokens and bcryptjs
 - **Deployment:** GitHub Actions workflow for the backend on Azure App Service
@@ -32,7 +33,7 @@ devsnippet/
 │   ├── config/                  # MongoDB connection
 │   ├── middleware/              # JWT authentication
 │   ├── models/                  # User and Snippet schemas
-│   ├── routes/                  # Authentication and snippet APIs
+│   ├── routes/                  # Authentication, snippet, and AI APIs
 │   ├── utils/                   # Starter snippet seeding
 │   ├── .env.example
 │   ├── package.json
@@ -73,9 +74,15 @@ PORT=5000
 MONGO_URI=your_mongodb_connection_string_here
 JWT_SECRET=your_jwt_secret_key_here
 CLIENT_URL=http://localhost:5173
+AZURE_FOUNDRY_ENDPOINT=https://YOUR-RESOURCE-NAME.openai.azure.com
+AZURE_FOUNDRY_API_KEY=your_microsoft_foundry_api_key_here
+AZURE_FOUNDRY_DEPLOYMENT=gpt-4.1-mini
+DEFAULT_AI_CREDITS=5
 ```
 
 Replace `MONGO_URI` with your MongoDB connection string. Replace `JWT_SECRET` with a long, unique random value. `CLIENT_URL` is the frontend's origin used by the API's CORS configuration; use the deployed frontend origin in production.
+
+Configure the Microsoft Foundry endpoint and API key, and set `AZURE_FOUNDRY_DEPLOYMENT` to your deployment name (the default is `gpt-4.1-mini`). `DEFAULT_AI_CREDITS` sets the starting balance for new users and existing users whose balance has not yet been initialized. The app allows five AI generations per user by default; a credit is deducted only after valid metadata is returned.
 
 ### Frontend: `frontend/.env`
 
@@ -134,6 +141,7 @@ Authorization: Bearer <token>
 | `POST` | `/api/auth/register` | Register a user and seed starter snippets |
 | `POST` | `/api/auth/login` | Authenticate and receive a JWT |
 | `GET` | `/api/auth/me` | Get the authenticated user's profile |
+| `POST` | `/api/ai/generate-metadata` | Generate snippet metadata from code; consumes one AI credit on success |
 | `GET` | `/api/snippets` | List the authenticated user's snippets |
 | `POST` | `/api/snippets` | Create a snippet |
 | `PUT` | `/api/snippets/:id` | Update a snippet |
@@ -151,6 +159,8 @@ Snippet listing accepts optional query parameters:
 For example: `/api/snippets?language=JavaScript&sort=favorites`.
 
 Snippet routes are authenticated and scoped to the signed-in user. The API validates snippet input and returns JSON error messages for invalid requests.
+
+The AI metadata endpoint is authenticated and accepts JSON containing a `code` string between 5 and 10,000 trimmed characters. It returns `title`, `language`, `bugFixNote`, `tags`, and `creditsRemaining`. Requests are not charged when Foundry fails or returns invalid metadata; requests made after all five credits are used return `403`.
 
 ## Build
 
@@ -181,6 +191,10 @@ Add these application settings in the Azure Web App configuration:
 - `MONGO_URI`: production MongoDB connection string
 - `JWT_SECRET`: long, unique production signing secret
 - `CLIENT_URL`: exact deployed frontend origin, such as `https://your-frontend.example`
+- `AZURE_FOUNDRY_ENDPOINT`: Microsoft Foundry resource endpoint
+- `AZURE_FOUNDRY_API_KEY`: Microsoft Foundry API key
+- `AZURE_FOUNDRY_DEPLOYMENT`: configured model deployment name, such as `gpt-4.1-mini`
+- `DEFAULT_AI_CREDITS`: `5`
 - `PORT`: use the port setting required by the hosting platform, if it does not provide one automatically
 
 The frontend is not deployed by this workflow. Deploy `frontend/dist` to your chosen static hosting provider and configure `VITE_API_URL` to point to the deployed API.
