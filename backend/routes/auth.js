@@ -15,7 +15,7 @@ function createToken(userId) {
 }
 
 function publicUser(user) {
-  return { id: user._id, name: user.name, email: user.email };
+  return { id: user._id, name: user.name, email: user.email, aiCredits: user.aiCredits ?? 5 };
 }
 
 router.post("/register", async (req, res, next) => {

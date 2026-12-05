@@ -12,7 +12,8 @@ const userSchema = new mongoose.Schema(
       trim: true,
       maxlength: 254
     },
-    password: { type: String, required: true, minlength: 8, select: false }
+    password: { type: String, required: true, minlength: 8, select: false },
+    aiCredits: { type: Number, default: 5, min: 0 }
   },
   { timestamps: true }
 );

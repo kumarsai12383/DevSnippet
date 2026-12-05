@@ -202,6 +202,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .field-group option { color: var(--white); background: var(--black); }
 .field-group textarea { resize: vertical; line-height: 1.55; }
 .field-group .code-input { min-height: 160px; color: var(--muted); font: calc(10px * var(--font-scale))/1.65 var(--mono); tab-size: 2; }
+.ai-action-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ai-credit-count { color: var(--muted); font: calc(9px * var(--font-scale)) var(--mono); }
+.ai-credit-empty { color: #B45309; }
+.ai-generate-button { display: inline-flex; min-height: 34px; align-items: center; justify-content: center; gap: 7px; padding: 0 11px; border: 1px solid #2563EB; border-radius: 0; background: #2563EB; cursor: pointer; font-size: calc(10px * var(--font-scale)); font-weight: 700; }
+.ai-generate-button:hover:not(:disabled) { border-color: #1D4ED8; background: #1D4ED8; }
+.ai-generate-button:disabled { cursor: not-allowed; opacity: .5; }
+.ai-generation-error { margin: 0; border-color: #B45309; color: #B45309; }
 .modal-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--line); }
 .modal-required { margin-right: auto; color: var(--muted); font: calc(8px * var(--font-scale)) var(--mono); }
 .modal-actions .button { min-height: 35px; }
