@@ -3,7 +3,7 @@ const User = require("../models/User");
 const requireAuth = require("../middleware/auth");
 
 const router = express.Router();
-const languages = ["JavaScript", "TypeScript", "Python", "SQL", "CSS", "Bash"];
+const languages = ["JavaScript", "TypeScript", "Python", "SQL", "CSS", "Bash", "HTML", "Java", "C#", "C++", "C", "Go", "Rust", "Ruby", "PHP", "Swift", "Kotlin", "R", "Scala", "Perl", "Lua"];
 const exhaustedMessage = "You have used all 5 AI generation credits.";
 const systemPrompt = "You are a senior software engineer organizing a personal code snippet and bug-fix vault. Analyze the provided code snippet and return a concise title, the exact programming language, a practical 1-2 sentence bug-fix note explaining what bug or problem it solves, and 3-5 lowercase searchable tags. Never include markdown or extra commentary.";
 

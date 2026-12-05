@@ -3,7 +3,7 @@ import { Sparkles, X } from "lucide-react";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
 
-const languages = ["JavaScript", "TypeScript", "Python", "SQL", "CSS", "Bash"];
+const languages = ["JavaScript", "TypeScript", "Python", "SQL", "CSS", "Bash", "HTML", "Java", "C#", "C++", "C", "Go", "Rust", "Ruby", "PHP", "Swift", "Kotlin", "R", "Scala", "Perl", "Lua"];
 
 function fromSnippet(snippet) {
   return {
