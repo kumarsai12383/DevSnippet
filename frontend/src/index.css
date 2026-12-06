@@ -172,6 +172,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .toast { position: fixed; right: 24px; bottom: 23px; z-index: 50; display: flex; align-items: center; gap: 9px; padding: 11px 15px; color: var(--white); background: var(--black); border: 1px solid var(--accent); font-size: calc(11px * var(--font-scale)); }
 .toast-tick { display: grid; width: 17px; height: 17px; place-items: center; color: var(--ink); background: var(--accent); font-size: calc(11px * var(--font-scale)); font-weight: 800; }
 .loading-screen { display: grid; min-height: 100vh; place-content: center; justify-items: center; gap: 13px; color: var(--muted); background: var(--black); font-size: calc(11px * var(--font-scale)); }
+.loading-logo { position: relative; display: grid; width: 64px; height: 64px; place-items: center; }
+.loading-logo::before { position: absolute; inset: 0; border: 2px solid rgb(37 99 235 / 20%); border-top-color: #2563EB; border-radius: 50%; animation: loading-spin .9s linear infinite; content: ""; }
+.loading-logo .logo-mark { width: 34px; height: 34px; animation: loading-pulse 1.8s ease-in-out infinite; }
+.loading-screen p { margin: 0; }
+@keyframes loading-spin { to { transform: rotate(360deg); } }
+@keyframes loading-pulse { 50% { transform: scale(.88); opacity: .7; } }
+@media (prefers-reduced-motion: reduce) {
+  .loading-logo::before, .loading-logo .logo-mark { animation: none; }
+}
 .loading-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
 .skeleton-card { min-height: 200px; padding: 22px 15px; background: var(--panel); border: 1px solid var(--line); }
 .skeleton-card span { display: block; height: 8px; width: 60%; margin: 7px 0 18px; background: var(--raised); }

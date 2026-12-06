@@ -1,12 +1,20 @@
 import { useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
+import logo from "./assests/logo.svg";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 
 function LoadingScreen() {
-  return <main className="loading-screen"><span className="logo-mark">{"</>"}</span><p>Opening your vault…</p></main>;
+  return (
+    <main className="loading-screen" role="status" aria-label="Opening your vault">
+      <span className="loading-logo">
+        <img className="logo-mark" src={logo} alt="" />
+      </span>
+      <p>Opening your vault…</p>
+    </main>
+  );
 }
 
 export default function App() {
