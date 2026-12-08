@@ -55,7 +55,7 @@ export default function SnippetCard({ snippet, onFavorite, onEdit, onDelete, onT
   return (
     <article className="snippet-card">
       <div className="card-heading">
-        <div className="card-title-wrap">
+        <div className="font-bold">
           <h2>{snippet.title}</h2>
         </div>
         <div className="card-controls">
