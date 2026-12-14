@@ -8,7 +8,11 @@ import Register from "./pages/Register";
 
 function LoadingScreen() {
   return (
-    <main className="loading-screen" role="status" aria-label="Opening your vault">
+    <main
+      className="loading-screen"
+      role="status"
+      aria-label="Opening your vault"
+    >
       <span className="loading-logo">
         <img className="logo-mark" src={logo} alt="" />
       </span>
@@ -19,7 +23,9 @@ function LoadingScreen() {
 
 export default function App() {
   const { user, loading } = useAuth();
-  const [theme, setTheme] = useState(() => localStorage.getItem("devsnippet_theme") === "light" ? "light" : "dark");
+  const [theme, setTheme] = useState(() =>
+    localStorage.getItem("devsnippet_theme") === "light" ? "light" : "dark",
+  );
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -30,9 +36,29 @@ export default function App() {
 
   return (
     <Routes>
-      <Route path="/login" element={user ? <Navigate to="/" replace /> : <Login />} />
-      <Route path="/register" element={user ? <Navigate to="/" replace /> : <Register />} />
-      <Route path="/" element={user ? <Dashboard theme={theme} onToggleTheme={() => setTheme((current) => current === "dark" ? "light" : "dark")} /> : <Navigate to="/login" replace />} />
+      <Route
+        path="/login"
+        element={user ? <Navigate to="/" replace /> : <Login />}
+      />
+      <Route
+        path="/register"
+        element={user ? <Navigate to="/" replace /> : <Register />}
+      />
+      <Route
+        path="/"
+        element={
+          user ? (
+            <Dashboard
+              theme={theme}
+              onToggleTheme={() =>
+                setTheme((current) => (current === "dark" ? "light" : "dark"))
+              }
+            />
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
