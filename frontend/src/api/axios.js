@@ -5,7 +5,7 @@ export const authExpiredEvent = "devsnippet:auth-expired";
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
-  headers: { "Content-Type": "application/json" }
+  headers: { "Content-Type": "application/json" },
 });
 
 api.interceptors.request.use((config) => {
@@ -22,7 +22,7 @@ api.interceptors.response.use(
       window.dispatchEvent(new Event(authExpiredEvent));
     }
     return Promise.reject(error);
-  }
+  },
 );
 
 export default api;
