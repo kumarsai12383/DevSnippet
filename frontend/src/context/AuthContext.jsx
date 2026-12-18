@@ -16,7 +16,7 @@ function withDefaultCredits(user) {
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true) ;
 
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY);
