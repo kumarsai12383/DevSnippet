@@ -5,7 +5,8 @@ import App from "./App";
 import { AuthProvider } from "./context/AuthContext";
 import "./index.css";
 
-document.documentElement.dataset.theme = localStorage.getItem("devsnippet_theme") === "light" ? "light" : "dark";
+document.documentElement.dataset.theme =
+  localStorage.getItem("devsnippet_theme") === "light" ? "light" : "dark";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
@@ -14,5 +15,5 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         <App />
       </AuthProvider>
     </BrowserRouter>
-  </React.StrictMode>
+  </React.StrictMode>,
 );

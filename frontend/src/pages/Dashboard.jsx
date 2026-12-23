@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowDownWideNarrow, ChevronDown, FileCode2, Plus, SearchX, X } from "lucide-react";
+import {
+  ArrowDownWideNarrow,
+  ChevronDown,
+  FileCode2,
+  Plus,
+  SearchX,
+  X,
+} from "lucide-react";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
 import Navbar from "../components/Navbar";
@@ -28,16 +35,22 @@ export default function Dashboard({ theme, onToggleTheme }) {
   const loadSnippets = useCallback(async () => {
     setError("");
     try {
-      const { data } = await api.get("/snippets", { params: { sort: "newest" } });
+      const { data } = await api.get("/snippets", {
+        params: { sort: "newest" },
+      });
       setSnippets(data.snippets);
     } catch (requestError) {
-      setError(requestError.response?.data?.message || "Could not load your snippets.");
+      setError(
+        requestError.response?.data?.message || "Could not load your snippets.",
+      );
     } finally {
       setLoading(false);
     }
   }, []);
 
-  useEffect(() => { loadSnippets(); }, [loadSnippets]);
+  useEffect(() => {
+    loadSnippets();
+  }, [loadSnippets]);
   useEffect(() => {
     if (!loading && !error && user?.id) {
       const welcomeKey = `devsnippet_welcome_seen_${user.id}`;
@@ -63,17 +76,33 @@ export default function Dashboard({ theme, onToggleTheme }) {
       .filter((snippet) => view !== "favorites" || snippet.isFavorite)
       .filter((snippet) => !language || snippet.language === language)
       .filter((snippet) => !tag || snippet.tags.includes(tag))
-      .filter((snippet) => !term || (
-        isTagSearch
-          ? snippet.tags.some((item) => item.includes(term))
-          : [snippet.title, snippet.bugFixNote, ...snippet.tags].some((value) => value.toLowerCase().includes(term))
-      ))
-      .sort((a, b) => sort === "favorites"
-        ? Number(b.isFavorite) - Number(a.isFavorite) || new Date(b.updatedAt) - new Date(a.updatedAt)
-        : new Date(b.createdAt) - new Date(a.createdAt));
+      .filter(
+        (snippet) =>
+          !term ||
+          (isTagSearch
+            ? snippet.tags.some((item) => item.includes(term))
+            : [snippet.title, snippet.bugFixNote, ...snippet.tags].some(
+                (value) => value.toLowerCase().includes(term),
+              )),
+      )
+      .sort((a, b) =>
+        sort === "favorites"
+          ? Number(b.isFavorite) - Number(a.isFavorite) ||
+            new Date(b.updatedAt) - new Date(a.updatedAt)
+          : new Date(b.createdAt) - new Date(a.createdAt),
+      );
   }, [snippets, view, language, tag, search, sort]);
 
-  const title = view === "favorites" ? "Favorites" : language ? language : tag ? `#${tag}` : search ? "Search results" : "All Snippets";
+  const title =
+    view === "favorites"
+      ? "Favorites"
+      : language
+        ? language
+        : tag
+          ? `#${tag}`
+          : search
+            ? "Search results"
+            : "All Snippets";
 
   function clearFilters() {
     setView("all");
@@ -101,54 +130,186 @@ export default function Dashboard({ theme, onToggleTheme }) {
   async function toggleFavorite(snippet) {
     try {
       const { data } = await api.patch(`/snippets/${snippet._id}/favorite`);
-      setSnippets((current) => current.map((item) => item._id === snippet._id ? data.snippet : item));
+      setSnippets((current) =>
+        current.map((item) => (item._id === snippet._id ? data.snippet : item)),
+      );
     } catch (requestError) {
-      setError(requestError.response?.data?.message || "Could not update favorite.");
+      setError(
+        requestError.response?.data?.message || "Could not update favorite.",
+      );
     }
   }
 
   async function deleteSnippet(snippet) {
-    if (!window.confirm(`Delete “${snippet.title}”? This cannot be undone.`)) return;
+    if (!window.confirm(`Delete “${snippet.title}”? This cannot be undone.`))
+      return;
     try {
       await api.delete(`/snippets/${snippet._id}`);
-      setSnippets((current) => current.filter((item) => item._id !== snippet._id));
+      setSnippets((current) =>
+        current.filter((item) => item._id !== snippet._id),
+      );
       setNotice("Snippet deleted.");
     } catch (requestError) {
-      setError(requestError.response?.data?.message || "Could not delete this snippet.");
+      setError(
+        requestError.response?.data?.message ||
+          "Could not delete this snippet.",
+      );
     }
   }
 
   return (
     <div className="app-shell">
-      <Navbar user={user} search={searchInput} onSearch={setSearchInput} onNew={() => { setModalSnippet(null); setModalOpen(true); }} onLogout={logout} onMenu={() => setDrawerOpen((open) => !open)} menuOpen={drawerOpen} theme={theme} onToggleTheme={onToggleTheme} />
+      <Navbar
+        user={user}
+        search={searchInput}
+        onSearch={setSearchInput}
+        onNew={() => {
+          setModalSnippet(null);
+          setModalOpen(true);
+        }}
+        onLogout={logout}
+        onMenu={() => setDrawerOpen((open) => !open)}
+        menuOpen={drawerOpen}
+        theme={theme}
+        onToggleTheme={onToggleTheme}
+      />
       <div className="workspace">
-        <Sidebar snippets={snippets} view={view} setView={setView} language={language} setLanguage={setLanguage} tag={tag} setTag={setTag} clearFilters={clearFilters} hasFilters={hasFilters} open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+        <Sidebar
+          snippets={snippets}
+          view={view}
+          setView={setView}
+          language={language}
+          setLanguage={setLanguage}
+          tag={tag}
+          setTag={setTag}
+          clearFilters={clearFilters}
+          hasFilters={hasFilters}
+          open={drawerOpen}
+          onClose={() => setDrawerOpen(false)}
+        />
         <main className="main-content">
           <div className="workspace-inner">
             <div className="collection-head">
-              <h1>{title} <span className="heading-count">({filteredSnippets.length})</span></h1>
-              <label className="sort-control"><ArrowDownWideNarrow size={15} /><span>SORT</span><select value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Sort snippets"><option value="newest">Newest first</option><option value="favorites">Favorites first</option></select><ChevronDown size={13} className="sort-chevron" /></label>
+              <h1>
+                {title}{" "}
+                <span className="heading-count">
+                  ({filteredSnippets.length})
+                </span>
+              </h1>
+              <label className="sort-control">
+                <ArrowDownWideNarrow size={15} />
+                <span>SORT</span>
+                <select
+                  value={sort}
+                  onChange={(event) => setSort(event.target.value)}
+                  aria-label="Sort snippets"
+                >
+                  <option value="newest">Newest first</option>
+                  <option value="favorites">Favorites first</option>
+                </select>
+                <ChevronDown size={13} className="sort-chevron" />
+              </label>
             </div>
-            {error && <div className="inline-error" role="alert"><span>{error}</span><button onClick={loadSnippets}>Retry</button></div>}
-            {loading ? <div className="loading-grid">{[1, 2, 3, 4].map((item) => <div className="skeleton-card" key={item}><span /><span /><span /></div>)}</div> : filteredSnippets.length > 0 ? (
+            {error && (
+              <div className="inline-error" role="alert">
+                <span>{error}</span>
+                <button onClick={loadSnippets}>Retry</button>
+              </div>
+            )}
+            {loading ? (
+              <div className="loading-grid">
+                {[1, 2, 3, 4].map((item) => (
+                  <div className="skeleton-card" key={item}>
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                ))}
+              </div>
+            ) : filteredSnippets.length > 0 ? (
               <div className="snippet-grid">
-                {filteredSnippets.map((snippet) => <SnippetCard key={snippet._id} snippet={snippet} onFavorite={toggleFavorite} onEdit={(item) => { setModalSnippet(item); setModalOpen(true); }} onDelete={deleteSnippet} onTag={(item) => { setTag(item); setView("all"); }} />)}
+                {filteredSnippets.map((snippet) => (
+                  <SnippetCard
+                    key={snippet._id}
+                    snippet={snippet}
+                    onFavorite={toggleFavorite}
+                    onEdit={(item) => {
+                      setModalSnippet(item);
+                      setModalOpen(true);
+                    }}
+                    onDelete={deleteSnippet}
+                    onTag={(item) => {
+                      setTag(item);
+                      setView("all");
+                    }}
+                  />
+                ))}
               </div>
             ) : (
               <section className="empty-state">
-                <div className="empty-icon">{snippets.length === 0 ? <FileCode2 size={25} /> : <SearchX size={25} />}</div>
-                <span className="empty-kicker">{snippets.length === 0 ? "A FRESH PAGE" : "NO MATCHES FOUND"}</span>
-                <h2>{snippets.length === 0 ? "Your vault is ready." : "Nothing in this view yet."}</h2>
-                <p>{snippets.length === 0 ? "Save the code you reach for again and again. Give your next hard-won fix a home." : "Try another search or clear the active filters to see more of your collection."}</p>
-                {snippets.length === 0 ? <button className="button button-primary" onClick={() => { setModalSnippet(null); setModalOpen(true); }}><Plus size={16} /> Add your first snippet</button> : <button className="button button-quiet" onClick={clearFilters}><X size={15} /> Clear filters</button>}
+                <div className="empty-icon">
+                  {snippets.length === 0 ? (
+                    <FileCode2 size={25} />
+                  ) : (
+                    <SearchX size={25} />
+                  )}
+                </div>
+                <span className="empty-kicker">
+                  {snippets.length === 0 ? "A FRESH PAGE" : "NO MATCHES FOUND"}
+                </span>
+                <h2>
+                  {snippets.length === 0
+                    ? "Your vault is ready."
+                    : "Nothing in this view yet."}
+                </h2>
+                <p>
+                  {snippets.length === 0
+                    ? "Save the code you reach for again and again. Give your next hard-won fix a home."
+                    : "Try another search or clear the active filters to see more of your collection."}
+                </p>
+                {snippets.length === 0 ? (
+                  <button
+                    className="button button-primary"
+                    onClick={() => {
+                      setModalSnippet(null);
+                      setModalOpen(true);
+                    }}
+                  >
+                    <Plus size={16} /> Add your first snippet
+                  </button>
+                ) : (
+                  <button
+                    className="button button-quiet"
+                    onClick={clearFilters}
+                  >
+                    <X size={15} /> Clear filters
+                  </button>
+                )}
               </section>
             )}
           </div>
         </main>
       </div>
-      {modalOpen && <SnippetModal key={modalSnippet?._id || "new"} snippet={modalSnippet} onClose={() => { setModalOpen(false); setModalSnippet(null); }} onSave={saveSnippet} />}
-      {welcomeOpen && <WelcomeModal name={user.name} onClose={dismissWelcome} />}
-      {notice && <div className="toast"><span className="toast-tick">✓</span>{notice}</div>}
+      {modalOpen && (
+        <SnippetModal
+          key={modalSnippet?._id || "new"}
+          snippet={modalSnippet}
+          onClose={() => {
+            setModalOpen(false);
+            setModalSnippet(null);
+          }}
+          onSave={saveSnippet}
+        />
+      )}
+      {welcomeOpen && (
+        <WelcomeModal name={user.name} onClose={dismissWelcome} />
+      )}
+      {notice && (
+        <div className="toast">
+          <span className="toast-tick">✓</span>
+          {notice}
+        </div>
+      )}
     </div>
   );
 }

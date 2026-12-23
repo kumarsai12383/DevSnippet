@@ -13,6 +13,7 @@ DevSnippet is a full-stack personal vault for reusable code snippets and bug fix
 - Browse a responsive dashboard with a mobile navigation drawer and keyboard shortcuts (`Ctrl/⌘ K` for search, `N` for a new snippet).
 - Switch between dark and light themes; theme choice is saved in the browser.
 - See a welcome dialog on first use and start with six predefined snippets.
+- Open a profile page, view and copy the account user ID, and update profile information.
 
 ## Technology
 
@@ -32,8 +33,8 @@ devsnippet/
 ├── backend/
 │   ├── config/                  # MongoDB connection
 │   ├── middleware/              # JWT authentication
-│   ├── models/                  # User and Snippet schemas
-│   ├── routes/                  # Authentication, snippet, and AI APIs
+│   ├── models/                  # User, UserData, and Snippet schemas
+│   ├── routes/                  # Authentication, profile, snippet, and AI APIs
 │   ├── utils/                   # Starter snippet seeding
 │   ├── .env.example
 │   ├── package.json
@@ -44,7 +45,7 @@ devsnippet/
 │   │   ├── assests/             # Brand logo and favicon
 │   │   ├── components/          # Navbar, sidebar, cards, and modals
 │   │   ├── context/             # Authentication state
-│   │   └── pages/               # Dashboard, login, and registration
+│   │   └── pages/               # Dashboard, profile, login, and registration
 │   ├── .env.example
 │   ├── index.html
 │   └── package.json
@@ -141,12 +142,16 @@ Authorization: Bearer <token>
 | `POST` | `/api/auth/register` | Register a user and seed starter snippets |
 | `POST` | `/api/auth/login` | Authenticate and receive a JWT |
 | `GET` | `/api/auth/me` | Get the authenticated user's profile |
+| `GET` | `/api/profile` | Get the authenticated user's extended profile and MongoDB user ID |
+| `PUT` | `/api/profile` | Update name, email, role, bio, location, and website |
 | `POST` | `/api/ai/generate-metadata` | Generate snippet metadata from code; consumes one AI credit on success |
 | `GET` | `/api/snippets` | List the authenticated user's snippets |
 | `POST` | `/api/snippets` | Create a snippet |
 | `PUT` | `/api/snippets/:id` | Update a snippet |
 | `PATCH` | `/api/snippets/:id/favorite` | Toggle a snippet's favorite status |
 | `DELETE` | `/api/snippets/:id` | Delete a snippet |
+
+The profile page is available at `/profile`. Extended profile details are stored in the separate MongoDB `userdata` collection, linked to the account in `users`. It stores name, email, role, bio, location, and website; the user ID shown on the page is the account's MongoDB ID. New accounts get a profile during registration, while older accounts get one created automatically the first time they sign in or request their profile.
 
 Snippet listing accepts optional query parameters:
 

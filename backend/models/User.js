@@ -10,12 +10,12 @@ const userSchema = new mongoose.Schema(
       unique: true,
       lowercase: true,
       trim: true,
-      maxlength: 254
+      maxlength: 254,
     },
     password: { type: String, required: true, minlength: 8, select: false },
-    aiCredits: { type: Number, default: 5, min: 0 }
+    aiCredits: { type: Number, default: 5, min: 0 },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 userSchema.pre("save", async function hashPassword() {

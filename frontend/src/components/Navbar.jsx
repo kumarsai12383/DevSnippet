@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { LogOut, Menu, Moon, Plus, Search, Sun, X } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import logo from "../assests/logo.svg";
 
 export default function Navbar({ user, search, onSearch, onNew, onLogout, onMenu, menuOpen, theme, onToggleTheme }) {
   const searchRef = useRef(null);
+  const navigate = useNavigate();
   const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
 
   useEffect(() => {
@@ -43,7 +45,7 @@ export default function Navbar({ user, search, onSearch, onNew, onLogout, onMenu
   return (
     <>
       <header className="topbar">
-        <button className="icon-button mobile-menu" type="button" onClick={onMenu} aria-label={menuOpen ? "Close menu" : "Open menu"}>
+        <button className="icon-button mobile-menu" type="button" onClick={() => onMenu?.()} aria-label={menuOpen ? "Close menu" : "Open menu"}>
           {menuOpen ? <X size={19} /> : <Menu size={19} />}
         </button>
         <a className="brand topbar-brand" href="/" aria-label="DevSnippet home">
@@ -58,7 +60,11 @@ export default function Navbar({ user, search, onSearch, onNew, onLogout, onMenu
         </label>
         <div className="topbar-actions">
           <button className="button button-primary new-snippet" type="button" onClick={onNew}><Plus size={17} strokeWidth={2.5} /><span>New snippet</span></button>
-          <div className="profile-pill"><span className="profile-avatar">{user.name.trim().charAt(0).toUpperCase()}</span><span className="profile-name">{user.name}</span><span className="profile-role">DEV</span></div>
+          <button className="profile-pill profile-pill-button" type="button" onClick={() => navigate("/profile")} aria-label="Open your profile">
+            <span className="profile-avatar">{user.name.trim().charAt(0).toUpperCase()}</span>
+            <span className="profile-name">{user.name}</span>
+            <span className="profile-role">PROFILE</span>
+          </button>
           <button className="icon-button theme-toggle" type="button" onClick={onToggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
             {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
           </button>

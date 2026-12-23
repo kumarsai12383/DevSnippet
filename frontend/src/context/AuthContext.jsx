@@ -1,4 +1,11 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import api, { authExpiredEvent, TOKEN_KEY } from "../api/axios";
 
 const AuthContext = createContext(null);
@@ -9,7 +16,7 @@ function withDefaultCredits(user) {
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true) ;
 
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY);
@@ -23,7 +30,8 @@ export function AuthProvider({ children }) {
     if (!token) {
       setLoading(false);
     } else {
-      api.get("/auth/me")
+      api
+        .get("/auth/me")
         .then(({ data }) => setUser(withDefaultCredits(data.user)))
         .catch(() => {
           localStorage.removeItem(TOKEN_KEY);
@@ -43,17 +51,29 @@ export function AuthProvider({ children }) {
   }, []);
 
   const updateAiCredits = useCallback((newCount) => {
-    setUser((currentUser) => currentUser ? { ...currentUser, aiCredits: newCount } : currentUser);
+    setUser((currentUser) =>
+      currentUser ? { ...currentUser, aiCredits: newCount } : currentUser,
+    );
   }, []);
 
-  const value = useMemo(() => ({
-    user,
-    loading,
-    login: (credentials) => authenticate("login", credentials),
-    register: (credentials) => authenticate("register", credentials),
-    updateAiCredits,
-    logout
-  }), [user, loading, authenticate, updateAiCredits, logout]);
+  const updateUser = useCallback((updates) => {
+    setUser((currentUser) =>
+      currentUser ? { ...currentUser, ...updates } : currentUser,
+    );
+  }, []);
+
+  const value = useMemo(
+    () => ({
+      user,
+      loading,
+      login: (credentials) => authenticate("login", credentials),
+      register: (credentials) => authenticate("register", credentials),
+      updateAiCredits,
+      updateUser,
+      logout,
+    }),
+    [user, loading, authenticate, updateAiCredits, updateUser, logout],
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
