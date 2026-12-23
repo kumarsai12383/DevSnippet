@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { LogOut, Menu, Moon, Plus, Search, Sun, X } from "lucide-react";
+import { LogOut, Menu, Moon, Plus, Search, Sun, X,User } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import logo from "../assests/logo.svg";
 
@@ -61,7 +61,7 @@ export default function Navbar({ user, search, onSearch, onNew, onLogout, onMenu
         <div className="topbar-actions">
           <button className="button button-primary new-snippet" type="button" onClick={onNew}><Plus size={17} strokeWidth={2.5} /><span>New snippet</span></button>
           <button className="profile-pill profile-pill-button" type="button" onClick={() => navigate("/profile")} aria-label="Open your profile">
-            <span className="profile-avatar">{user.name.trim().charAt(0).toUpperCase()}</span>
+            <span className="profile-avatar"><User size={17} /></span>
             <span className="profile-name">{user.name}</span>
             <span className="profile-role">PROFILE</span>
           </button>

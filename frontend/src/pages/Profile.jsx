@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, Check, Copy, Save } from "lucide-react";
+import { ArrowLeft, Check, Copy, Save ,User} from "lucide-react";
 import { Link } from "react-router-dom";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
@@ -119,7 +119,7 @@ export default function Profile({ theme, onToggleTheme }) {
           ) : (
             <div className="profile-layout">
               <aside className="profile-summary">
-                <div className="profile-large-avatar">{initials}</div>
+                <div className="profile-large-avatar"><User size={48} /></div>
                 <h1>{profile.name}</h1>
                 <p className="profile-role-text">{profile?.role || "Developer"}</p>
                 {profile?.bio && <p className="profile-bio">{profile?.bio}</p>}
