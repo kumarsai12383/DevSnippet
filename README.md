@@ -203,3 +203,15 @@ Add these application settings in the Azure Web App configuration:
 - `PORT`: use the port setting required by the hosting platform, if it does not provide one automatically
 
 The frontend is not deployed by this workflow. Deploy `frontend/dist` to your chosen static hosting provider and configure `VITE_API_URL` to point to the deployed API.
+<img width="1902" height="910" alt="image" src="https://github.com/user-attachments/assets/09e214d5-f50c-412b-8886-4f1af2717b6e" />
+
+<img width="1902" height="917" alt="image" src="https://github.com/user-attachments/assets/2125c81e-e3b8-41a0-b571-dbb352a5a6b5" />
+
+<img width="1883" height="908" alt="image" src="https://github.com/user-attachments/assets/89083465-634a-465f-9200-7b69c8bd650b" />
+
+<img width="862" height="906" alt="image" src="https://github.com/user-attachments/assets/dac0e814-a384-44d3-bf70-24f0aee74ea6" />
+
+<img width="1918" height="912" alt="image" src="https://github.com/user-attachments/assets/90d4a951-4342-40ee-b1f2-8542108d2e24" />
+
+
+
