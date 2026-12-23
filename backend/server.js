@@ -5,10 +5,11 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/auth");
 const snippetRoutes = require("./routes/snippets");
 const aiRoutes = require("./routes/ai");
+const profileRoutes = require("./routes/profile");
 
 const app = express();
 app.disable("x-powered-by");
-const allowedOrigins = [process.env.CLIENT_URL, "http://localhost:5173"]
+const allowedOrigins = [process.env.CLIENT_URL, "http://localhost:5173","http://172.23.112.1:5173"]
   .filter(Boolean)
   .map((origin) => origin.replace(/\/+$/, ""));
 
@@ -44,6 +45,7 @@ app.get("/", (_req, res) =>
 app.use("/api/auth", authRoutes);
 app.use("/api/snippets", snippetRoutes);
 app.use("/api/ai", aiRoutes);
+app.use("/api/profile", profileRoutes);
 app.use((req, res) => res.status(404).json({ message: "Route not found." }));
 app.use((error, _req, res, _next) => {
   console.error("API error:", error);

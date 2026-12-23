@@ -5,6 +5,7 @@ import logo from "./assests/logo.svg";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Profile from "./pages/Profile";
 
 function LoadingScreen() {
   return (
@@ -23,6 +24,7 @@ function LoadingScreen() {
 
 export default function App() {
   const { user, loading } = useAuth();
+  console.log(user);
   const [theme, setTheme] = useState(() =>
     localStorage.getItem("devsnippet_theme") === "light" ? "light" : "dark",
   );
@@ -49,6 +51,21 @@ export default function App() {
         element={
           user ? (
             <Dashboard
+              theme={theme}
+              onToggleTheme={() =>
+                setTheme((current) => (current === "dark" ? "light" : "dark"))
+              }
+            />
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />
+      <Route
+        path="/profile"
+        element={
+          user ? (
+            <Profile
               theme={theme}
               onToggleTheme={() =>
                 setTheme((current) => (current === "dark" ? "light" : "dark"))

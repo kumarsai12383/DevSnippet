@@ -3,6 +3,8 @@ const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 const requireAuth = require("../middleware/auth");
 const seedSnippets = require("../utils/seedSnippets");
+const UserData = require("../models/UserData");
+const Snippet = require("../models/Snippet");
 
 const router = express.Router();
 
@@ -48,7 +50,14 @@ router.post("/register", async (req, res, next) => {
     });
     try {
       await seedSnippets(user._id);
+      await UserData.create({
+        user: user._id,
+        name: user.name,
+        email: user.email,
+      });
     } catch (error) {
+      await UserData.deleteOne({ user: user._id });
+      await Snippet.deleteMany({ user: user._id });
       await User.deleteOne({ _id: user._id });
       throw error;
     }
@@ -78,6 +87,17 @@ router.post("/login", async (req, res, next) => {
         .status(401)
         .json({ message: "Email or password is incorrect." });
     }
+    await UserData.findOneAndUpdate(
+      { user: user._id },
+      {
+        $setOnInsert: {
+          user: user._id,
+          name: user.name,
+          email: user.email,
+        },
+      },
+      { upsert: true, setDefaultsOnInsert: true },
+    );
     return res.json({ token: createToken(user._id), user: publicUser(user) });
   } catch (error) {
     return next(error);
