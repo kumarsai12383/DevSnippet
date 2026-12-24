@@ -11,7 +11,7 @@ export default function Sidebar({ snippets, view, setView, language, setLanguage
 
   return (
     <>
-      {open && <button className="drawer-scrim" onClick={onClose} aria-label="Close navigation" />}
+      {open && <button className="drawer-scrim overflow" onClick={onClose} aria-label="Close navigation" />}
       <aside className={`sidebar ${open ? "sidebar-open" : ""}`}>
         <div className="sidebar-mobile-head"><span className="sidebar-caption">YOUR WORKSPACE</span><button className="icon-button" onClick={onClose} aria-label="Close menu"><X size={17} /></button></div>
         <div className="sidebar-section">

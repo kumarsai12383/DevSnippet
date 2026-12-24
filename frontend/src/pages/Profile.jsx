@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, Check, Copy, Save ,User} from "lucide-react";
+import { ArrowLeft, Save ,User} from "lucide-react";
 import { Link } from "react-router-dom";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
-import Navbar from "../components/Navbar";
+
+import logo from "../assests/logo.svg";
 
 export default function Profile({ theme, onToggleTheme }) {
   const { user, logout, updateUser } = useAuth();
@@ -113,7 +114,16 @@ export default function Profile({ theme, onToggleTheme }) {
           </Link>
 
           {loading ? (
-            <div className="profile-loading">Loading profile…</div>
+            <main
+                  className="loading-screen"
+                  role="status"
+                  aria-label="Opening your vault"
+                >
+                  <span className="loading-logo">
+                    <img className="logo-mark" src={logo} alt="" />
+                  </span>
+                  <p>Loading Profile…</p>
+                </main>
           ) : error && !profile ? (
             <div className="profile-loading" role="alert">{error}</div>
           ) : (

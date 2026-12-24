@@ -1,7 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
+::-webkit-scrollbar{
+  width: 5px;
+  height: 8px;
+}
 :root {
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   color: var(--white);
@@ -286,7 +289,9 @@ select:focus-visible {
   flex-direction: column;
   width: 250px;
   height: calc(100vh - 64px);
-  min-height: 500px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
   padding: 27px 17px 18px;
   background: var(--black);
   border-right: 1px solid var(--line);
